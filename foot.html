@@ -1,0 +1,137 @@
+<!-- 🔹 ZEN Sticky Footer Bar + Social Dock (click-through background) -->
+<style>
+  .zen-foot {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 99997;
+
+    /* Transparent background (visible but not blocking clicks) */
+    background: linear-gradient(180deg, rgba(10,14,20,.92), rgba(10,14,20,1));
+    border-top: 1px solid rgba(255,255,255,.06);
+    font-family: Inter, system-ui, Segoe UI, Arial, sans-serif;
+    color: #e6f1ff;
+
+    /* ✅ Make footer itself not intercept clicks */
+    pointer-events: none;
+  }
+
+  /* Tiny aurora line animation */
+  .zen-foot::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -2px; height: 2px;
+    background: linear-gradient(90deg,#2dd4ff,#7c3aed,#2dd4ff);
+    background-size: 200% 100%; filter: blur(.3px); opacity: .85;
+    animation: zen-aurora 6s linear infinite;
+  }
+  @keyframes zen-aurora {0% {background-position:0% 0} 100% {background-position:200% 0}}
+
+  .zen-foot-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex; gap: 10px; align-items: center; justify-content: space-between;
+
+    /* ✅ Inner content can be clicked */
+    pointer-events: auto;
+  }
+
+  .zen-foot-links {display: flex; gap: 8px; flex-wrap: wrap}
+
+  .zen-chip {
+    border: 1px solid rgba(255,255,255,.1);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px; color: #e6f1ff;
+    text-decoration: none;
+    position: relative; overflow: hidden;
+  }
+  .zen-chip:hover {background: rgba(255,255,255,.06)}
+
+  /* Subtle shimmer on chips */
+  .zen-chip::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.08) 30%, transparent 60%);
+    transform: translateX(-100%); pointer-events: none;
+  }
+  .zen-chip:hover::after {animation: zen-shimmer .9s ease}
+  @keyframes zen-shimmer {to {transform: translateX(100%)}}
+
+  .zen-social {display: flex; gap: 8px}
+  .zen-sbtn {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.1);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; background: #111826;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .zen-sbtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.25), 0 0 16px rgba(45,212,255,.18);
+  }
+
+  .zen-top {
+    position: fixed;
+    right: 16px; bottom: 72px;
+    width: 40px; height: 40px;
+    border-radius: 12px; border: 0;
+    cursor: pointer; z-index: 99997;
+    background: linear-gradient(90deg,#1fb6ff,#7c3aed);
+    color: #fff; font-weight: 700;
+    transition: transform .18s ease, box-shadow .18s ease;
+
+    /* ✅ Clickable */
+    pointer-events: auto;
+  }
+  .zen-top:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.25);
+  }
+
+  @media (max-width:840px){ .zen-foot-links{display:none} }
+</style>
+
+<script>
+(function(){
+  document.addEventListener('DOMContentLoaded', function(){
+    const foot = document.createElement('div'); 
+    foot.className='zen-foot';
+    foot.innerHTML = `
+      <div class="zen-foot-wrap">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-weight:800;letter-spacing:.3px">ZEN</span>
+          <div class="zen-foot-links">
+            <a class="zen-chip" href="https://zenai.world" target="_blank" rel="noopener">AI Literacy</a>
+            <a class="zen-chip" href="https://us.zenai.world" target="_blank" rel="noopener">AI Arena</a>
+            <a class="zen-chip" href="https://linqapp.com/zenai?r=link" target="_blank" rel="noopener">Linq</a>
+            <a class="zen-chip" href="https://t.me/herewalletbot/app?startapp=4226714-village-100650" target="_blank" rel="noopener">Blockchain Mining</a>
+          </div>
+        </div>
+        <div class="zen-social">
+          <a class="zen-sbtn" href="https://t.me/ZENOAI" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2dd4ff"><path d="M9.999 15.2 9.9 18c.4 0 .6-.2.8-.4l1.9-1.8 3.9 2.8c.7.4 1.2.2 1.4-.7l2.6-12c.2-.9-.3-1.3-1-1L3.8 9.7c-.8.3-.8.8-.1 1l4.7 1.5 10.9-6.9-8.4 7.3"/></svg>
+          </a>
+          <a class="zen-sbtn" href="https://discord.gg/qbKgCc46Ym" target="_blank" rel="noopener" title="Discord" aria-label="Discord">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#7c3aed"><path d="M20 4a17.3 17.3 0 0 0-4.3-1.3l-.2.5a15.3 15.3 0 0 1 3.7 1.3 13 13 0 0 0-4.6-1.5c-1.9-.2-3.8-.2-5.7 0A13 13 0 0 0 4.3 5C2 8.7 1.3 12.3 1.5 15.9a17 17 0 0 0 5.4 2.7l.7-1.3c-1.3-.5-2.4-1.2-3.4-2 .3.2.7.4 1 .6a12.4 12.4 0 0 0 2.8 1.1 10.1 10.1 0 0 0 5.9 0c1-.3 2-.7 2.9-1.2l.9-.5c-1 .8-2.1 1.5-3.4 2l.7 1.3c2-.6 3.8-1.5 5.4-2.7.3-3.6-.5-7.2-2.8-11.9ZM9.4 14.5c-.9 0-1.7-.9-1.7-2s.8-2 1.7-2 1.7.9 1.7 2-.7 2-1.7 2Zm5.2 0c-.9 0-1.7-.9-1.7-2s.8-2 1.7-2 1.7.9 1.7 2-.8 2-1.7 2Z"/></svg>
+          </a>
+          <a class="zen-sbtn" href="https://x.com/ZEN_AGI" target="_blank" rel="noopener" title="X" aria-label="X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#e6f1ff"><path d="M18.9 3H22l-7.1 8.1L23 21h-6.2l-4.8-5.6L6.6 21H2.5l7.6-8.7L1 3h6.3l4.3 5L18.9 3Zm-2.2 16h1.7L7.4 5H5.6l11.1 14Z"/></svg>
+          </a>
+          <a class="zen-sbtn" href="https://www.linkedin.com/company/z3nai" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2dd4ff"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.9-2.2 3.9-2.2 4.1 0 4.9 2.7 4.9 6.2V24h-4v-6.9c0-1.6 0-3.6-2.2-3.6s-2.6 1.7-2.6 3.5V24h-4V8z"/></svg>
+          </a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(foot);
+
+    const top = document.createElement('button'); 
+    top.className='zen-top'; 
+    top.title='Back to top'; 
+    top.textContent='↑';
+    top.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+    document.body.appendChild(top);
+  });
+})();
+</script>
